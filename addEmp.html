@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gradient-to-r from-green-200 via-teal-200 to-blue-200 min-h-screen p-10">
+
+  <!-- Logout -->
+  <div class="flex justify-end mb-6">
+    <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">Logout</button>
+  </div>
+
+  <!-- Add Employee Form -->
+  <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-lg">
+    <h2 class="text-2xl font-bold mb-6 text-center">Add New Employee</h2>
+
+    <input type="text" id="empId" placeholder="Employee ID" class="input-field mb-4">
+    <input type="text" id="empName" placeholder="Employee Name" class="input-field mb-4">
+    <input type="text" id="empDesig" placeholder="Designation" class="input-field mb-4">
+    <input type="text" id="empExp" placeholder="Experience (years)" class="input-field mb-4">
+    <input type="text" id="empSalary" placeholder="Salary" class="input-field mb-4">
+    <input type="tel" id="empMobile" placeholder="Mobile" class="input-field mb-4">
+    <input type="text" id="empAddress" placeholder="Address" class="input-field mb-4">
+
+    <button onclick="addEmployee()" class="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700">Add Employee</button>
+
+    <p id="message" class="text-center mt-4 text-green-600 font-semibold"></p>
+  </div>
+
+  <!-- Search Employee -->
+  <div class="max-w-lg mx-auto mt-10">
+    <input type="text" id="searchEmp" placeholder="Search Employee by ID" class="input-field mb-2 w-full">
+    <button onclick="searchEmployee()" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 mb-4">Search</button>
+    <div id="result" class="bg-white p-4 rounded-lg shadow-md"></div>
+  </div>
+
+  <script>
+    function addEmployee() {
+      const emp = {
+        id: empId.value.trim(),
+        name: empName.value.trim(),
+        desig: empDesig.value.trim(),
+        exp: empExp.value.trim(),
+        salary: empSalary.value.trim(),
+        mobile: empMobile.value.trim(),
+        address: empAddress.value.trim()
+      };
+
+      if (!emp.id || !emp.name || !emp.desig) {
+        alert("Please fill at least ID, Name, and Designation");
+        return;
+      }
+
+      if (localStorage.getItem(emp.id)) {
+        alert("Employee already exists!");
+        return;
+      }
+
+      localStorage.setItem(emp.id, JSON.stringify(emp));
+      message.textContent = "✅ Employee added successfully!";
+
+      // Clear fields
+      empId.value = empName.value = empDesig.value = empExp.value = empSalary.value = empMobile.value = empAddress.value = "";
+      setTimeout(() => message.textContent = "", 3000);
+    }
+
+    function searchEmployee() {
+      const id = searchEmp.value.trim();
+      const resultDiv = document.getElementById("result");
+
+      if (!id) return alert("Enter Employee ID to search!");
+
+      const emp = JSON.parse(localStorage.getItem(id));
+      if (!emp) return alert("Employee not found!");
+
+      resultDiv.innerHTML = `
+        <h3 class="font-bold mb-2">Employee Details</h3>
+        <ul class="list-disc list-inside">
+          <li>ID: ${emp.id}</li>
+          <li>Name: ${emp.name}</li>
+          <li>Designation: ${emp.desig}</li>
+          <li>Experience: ${emp.exp}</li>
+          <li>Salary: ${emp.salary}</li>
+          <li>Mobile: ${emp.mobile}</li>
+          <li>Address: ${emp.address}</li>
+        </ul>
+      `;
+    }
+
+    function logout() {
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <style>
+    .input-field {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      border: 2px solid #ddd;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-field:focus {
+      border-color: #14b8a6;
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.3);
+    }
+  </style>
+
+</body>
+</html>

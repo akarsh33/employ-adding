@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-sky-200">
+
+
+  <h1 class="text-3xl  text-center mt-40 ">Login here.....</h1>
+
+  <form class="max-w-sm mx-auto shadow rounded p-9 bg-sky-50">
+    <div class="mb-5">
+      <label for="email" class="block mb-2 text-sm font-medium text-gray-900 ">Your email</label>
+      <input type="email" id="userEmail"
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 "
+        placeholder="name@gmail.com" required />
+    </div>
+    <div class="mb-5">
+      <label for="password" class="block mb-2 text-sm font-medium text-gray-900 ">Your password</label>
+      <input type="password" id="userPassword"
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 "
+        required />
+    </div>
+    <div class="flex items-start mb-5">
+      <div class="flex items-center h-5">
+        <input id="remember" type="checkbox" value=""
+          class="w-4 h-4 border border-gray-300 rounded-sm bg-gray-50 focus:ring-3 focus:ring-blue-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:focus:ring-offset-gray-800"
+          required />
+      </div>
+      <label for="remember" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Remember me</label>
+    </div>
+    <div class="text-center">
+      <button onclick="login()" type="submit"
+        class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Submit</button>
+
+    </div>
+  </form>
+
+  <script>
+    function login() {
+      ///to get email and password from input box
+      let email = userEmail.value
+      let password = userPassword.value
+      console.log(email, password);
+
+      if (email == "" || password == "") {
+        alert("Please fill the form")
+      }
+      else {
+        let storedData = JSON.parse(localStorage.getItem("userData"))
+        console.log(storedData);
+        //check if the user is present in 1
+        if (storedData.email == email) {
+          //check password
+          if (storedData.password == password) {
+            alert("Login success")
+            window.location.href='./addEmp.html'
+          }
+          else {
+            alert("Incorrect password")
+          }
+        }
+        else {
+          alert("Invalid User")
+        }
+      }
+    }
+  </script>
+
+
+</body>
+
+</html>

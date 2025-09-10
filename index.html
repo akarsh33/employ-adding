@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="icon" href="https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_640.png">
+</head>
+
+<body class="bg-gradient-to-r from-indigo-200 via-purple-200 to-pink-200 min-h-screen flex items-center justify-center">
+
+  <form id="registerForm" class="bg-white shadow-lg rounded-lg p-10 max-w-md w-full">
+    <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Create an Account</h2>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <input type="text" id="firstName" placeholder="First Name" class="input-field" required>
+      <input type="text" id="lastName" placeholder="Last Name" class="input-field" required>
+    </div>
+
+    <input type="email" id="email" placeholder="Email Address" class="input-field mt-4" required>
+
+    <!-- Indian Mobile Number Field -->
+    <input type="tel" id="phone" placeholder="Phone (e.g., 9876543210)"
+           pattern="[6-9][0-9]{9}" 
+           title="Enter a valid 10-digit Indian mobile number starting with 6-9"
+           class="input-field mt-4" required>
+
+    <input type="text" id="company" placeholder="Company" class="input-field mt-4" required>
+    <input type="password" id="password" placeholder="Password" class="input-field mt-4" required>
+    <input type="password" id="confirmPassword" placeholder="Confirm Password" class="input-field mt-4" required>
+
+    <button type="submit" class="mt-6 w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition duration-300">Register</button>
+
+    <p class="text-sm text-gray-500 mt-4 text-center">Already have an account? <a href="login.html" class="text-purple-600 hover:underline">Login</a></p>
+  </form>
+
+  <script>
+    const registerForm = document.getElementById('registerForm');
+
+    registerForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const user = {
+        firstName: firstName.value.trim(),
+        lastName: lastName.value.trim(),
+        email: email.value.trim(),
+        phone: phone.value.trim(),
+        company: company.value.trim(),
+        password: password.value,
+        confirmPassword: confirmPassword.value
+      };
+
+      // Validate password match
+      if (user.password !== user.confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      // Validate Indian phone number
+      const phonePattern = /^[6-9]\d{9}$/;
+      if (!phonePattern.test(user.phone)) {
+        alert("Please enter a valid 10-digit Indian mobile number starting with 6-9");
+        return;
+      }
+
+      // Save to localStorage
+      localStorage.setItem("userData", JSON.stringify(user));
+
+      alert("Registration successful!");
+      registerForm.reset();
+      window.location.href = 'login.html';
+    });
+  </script>
+
+  <style>
+    .input-field {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      border: 2px solid #ddd;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-field:focus {
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.3);
+    }
+  </style>
+
+</body>
+</html>
